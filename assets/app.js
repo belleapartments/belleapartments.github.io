@@ -27,7 +27,7 @@
       updated: 'Disponibilitate actualizată la', noData: 'Disponibilitatea nu a putut fi încărcată — confirmăm datele la cerere.',
       reqTitle: 'Cerere rezervare', reqAp: 'Apartament', reqPer: 'Perioadă', reqGuests: 'Oaspeți', reqName: 'Nume', reqPhone: 'Telefon', reqMsg: 'Mesaj',
       callUs: 'Telefon / WhatsApp', writeUs: 'E-mail', prev: 'Luna anterioară', next: 'Luna următoare',
-      scoreTxt: 'Excepțional', total: 'Total', discount: 'reducere', longStay: 'Reducere {p}% de la {n} nopți',plus4: 'Premiate Booking.com Traveller Review Awards 2026'
+      scoreTxt: 'Excepțional', total: 'Total', discount: 'reducere', longStay: 'Reducere {p}% de la {n} nopți', priceNote: 'reduceri de până la {p}% pentru sejururi mai lungi',plus4: 'Premiate Booking.com Traveller Review Awards 2026'
     },
     en: {
       nav_ap: 'Apartments', nav_contact: 'Contact', loading: 'Loading…', list_h: 'Our apartments in Pitești', faq_h: 'Frequently asked questions', nav_faq: 'FAQ',
@@ -53,7 +53,7 @@
       updated: 'Availability updated on', noData: 'Availability could not be loaded — we will confirm dates on request.',
       reqTitle: 'Booking request', reqAp: 'Apartment', reqPer: 'Dates', reqGuests: 'Guests', reqName: 'Name', reqPhone: 'Phone', reqMsg: 'Message',
       callUs: 'Phone / WhatsApp', writeUs: 'E-mail', prev: 'Previous month', next: 'Next month',
-      scoreTxt: 'Exceptional', total: 'Total', discount: 'discount', longStay: '{p}% off for {n}+ nights',plus4: 'Booking.com Traveller Review Awards 2026 winners'
+      scoreTxt: 'Exceptional', total: 'Total', discount: 'discount', longStay: '{p}% off for {n}+ nights', priceNote: 'up to {p}% off for longer stays',plus4: 'Booking.com Traveller Review Awards 2026 winners'
     }
   };
 
@@ -123,6 +123,7 @@
     (rules(ap).reduceri || []).forEach(function (x) { if (n >= x.nopti && x.procent > pct) pct = +x.procent; });
     return { brut: sum, pct: Math.round(pct), total: Math.round(sum * (1 - pct / 100)) };
   }
+  function maxPct(ap) { return Math.round(Math.max.apply(null, [0].concat((rules(ap).reduceri || []).map(function (x) { return +x.procent; })))); }
   function money(v) { return v.toLocaleString(lang === 'ro' ? 'ro-RO' : 'en-GB') + ' ' + CFG.moneda; }
 
   // ---- traduceri statice
@@ -194,6 +195,7 @@
       '<p>' + esc(L.scurt) + '</p>' +
       '<ul class="dot-list">' + L.dotari.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="price">' + (ap.pret_noapte ? t('from') + ' ' + (rules(ap).pret_de_la || ap.pret_noapte) + ' ' + CFG.moneda + ' <small>' + t('perNight') + '</small>' : '<small>' + t('priceAsk') + '</small>') + '</p>' +
+      (ap.pret_noapte && maxPct(ap) ? '<p class="muted small price-note">' + t('priceNote').replace('{p}', maxPct(ap)) + '</p>' : '') +
       ((ap.airbnb || ap.booking || ap.google) ? '<p class="ext muted">' + t('alsoOn') + ' ' +
         [ap.google ? '<a href="' + esc(ap.google.maps) + '" target="_blank" rel="noopener">Google Maps</a>' : '',
          ap.airbnb ? '<a href="' + esc(ap.airbnb) + '" target="_blank" rel="noopener">Airbnb</a>' : '',

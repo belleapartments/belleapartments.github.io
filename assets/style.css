@@ -52,6 +52,7 @@ html { scroll-padding-top: 70px; }
 @media (max-width: 600px) { .hero.poze { min-height: 420px; padding-top: 90px; } .hero.poze p { font-size: 16px; } }
 .hero.poze .pluses li:not(.aw) { color: var(--ink); text-shadow: none; }
 .credit { font-size: 12px; }
+.price-note { margin-top: -10px !important; }
 .pluses { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pluses li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
 .pluses li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
