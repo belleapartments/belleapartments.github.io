@@ -1,0 +1,173 @@
+{
+    "brand":  "Belle Apartments Pitești",
+    "telefon":  "+40770574835",
+    "whatsapp":  "40770574835",
+    "email":  "belleapartments.pitesti@gmail.com",
+    "moneda":  "lei",
+    "checkin":  "14:00",
+    "checkout":  "10:00",
+    "apartamente":  [
+                        {
+                            "id":  "central",
+                            "nume":  "Belle Apartments – Central",
+                            "adresa":  "Bd. Republicii 38, Pitești",
+                            "oaspeti":  4,
+                            "dormitoare":  1,
+                            "paturi":  2,
+                            "bai":  1,
+                            "pret_noapte":  250,
+                            "foto":  [
+                                         "foto/central/1.jpg",
+                                         "foto/central/2.jpg",
+                                         "foto/central/3.jpg",
+                                         "foto/central/4.jpg",
+                                         "foto/central/5.jpg",
+                                         "foto/central/6.jpg",
+                                         "foto/central/7.jpg",
+                                         "foto/central/8.jpg",
+                                         "foto/central/9.jpg"
+                                     ],
+                            "airbnb":  "https://www.airbnb.com/rooms/944799554963935694",
+                            "booking":  "",
+                            "ro":  {
+                                       "scurt":  "Apartament cu 2 camere în centrul Piteștiului, la cel mult 200 m de Primărie, Teatrul Davila, Trivale Mall și Filarmonică.",
+                                       "dotari":  [
+                                                      "Self check-in 24/24",
+                                                      "Wi-Fi 300 Mbps",
+                                                      "Bucătărie complet utilată",
+                                                      "Mașină de spălat",
+                                                      "TV 120\" cu Netflix/HBO Max",
+                                                      "Parcare gratuită pe stradă"
+                                                  ]
+                                   },
+                            "en":  {
+                                       "scurt":  "Two-room apartment in central Pitești, within 200 m of the City Hall, Davila Theatre, Trivale Mall and the Philharmonic.",
+                                       "dotari":  [
+                                                      "24/7 self check-in",
+                                                      "300 Mbps Wi-Fi",
+                                                      "Fully equipped kitchen",
+                                                      "Washing machine",
+                                                      "120\" TV with Netflix/HBO Max",
+                                                      "Free street parking"
+                                                  ]
+                                   },
+                            "premiu":  {
+                                           "img":  "assets/premii/central.png",
+                                           "scor":  "9,5",
+                                           "an":  2026
+                                       }
+                        },
+                        {
+                            "id":  "republicii",
+                            "nume":  "Belle Apartments – Republicii",
+                            "adresa":  "Bd. Republicii 35, Pitești",
+                            "oaspeti":  4,
+                            "dormitoare":  1,
+                            "paturi":  2,
+                            "bai":  1,
+                            "pret_noapte":  250,
+                            "foto":  [
+                                         "foto/republicii/1.jpg",
+                                         "foto/republicii/2.jpg",
+                                         "foto/republicii/3.jpg",
+                                         "foto/republicii/4.jpg",
+                                         "foto/republicii/5.jpg",
+                                         "foto/republicii/6.jpg",
+                                         "foto/republicii/7.jpg",
+                                         "foto/republicii/8.jpg",
+                                         "foto/republicii/9.jpg",
+                                         "foto/republicii/10.jpg"
+                                     ],
+                            "airbnb":  "https://www.airbnb.com/rooms/822132420997216749",
+                            "booking":  "",
+                            "ro":  {
+                                       "scurt":  "Apartament cu 2 camere decomandate, living cu vedere panoramică la bulevard și dormitor cu balcon, în inima Piteștiului.",
+                                       "dotari":  [
+                                                      "Self check-in 24/24",
+                                                      "Wi-Fi 280 Mbps",
+                                                      "Bucătărie complet utilată",
+                                                      "Mașină de spălat, uscător rufe",
+                                                      "Smart TV cu Netflix/HBO Max",
+                                                      "Vedere panoramică"
+                                                  ]
+                                   },
+                            "en":  {
+                                       "scurt":  "Two-room apartment with a panoramic living room over the boulevard and a bedroom with balcony, in the heart of Pitești.",
+                                       "dotari":  [
+                                                      "24/7 self check-in",
+                                                      "280 Mbps Wi-Fi",
+                                                      "Fully equipped kitchen",
+                                                      "Washer and dryer",
+                                                      "Smart TV with Netflix/HBO Max",
+                                                      "Panoramic view"
+                                                  ]
+                                   },
+                            "premiu":  {
+                                           "img":  "assets/premii/republicii.png",
+                                           "scor":  "9,1",
+                                           "an":  2026
+                                       }
+                        },
+                        {
+                            "id":  "bratianu",
+                            "nume":  "Belle Apartments – Brătianu",
+                            "adresa":  "Bd. I. C. Brătianu 40, Pitești",
+                            "oaspeti":  4,
+                            "dormitoare":  2,
+                            "paturi":  2,
+                            "bai":  1,
+                            "pret_noapte":  250,
+                            "foto":  [
+                                         "foto/bratianu/1.jpg",
+                                         "foto/bratianu/2.jpg",
+                                         "foto/bratianu/3.jpg",
+                                         "foto/bratianu/4.jpg",
+                                         "foto/bratianu/5.jpg",
+                                         "foto/bratianu/6.jpg",
+                                         "foto/bratianu/7.jpg",
+                                         "foto/bratianu/8.jpg",
+                                         "foto/bratianu/9.jpg",
+                                         "foto/bratianu/10.jpg"
+                                     ],
+                            "airbnb":  "https://www.airbnb.com/rooms/823638158998672915",
+                            "booking":  "",
+                            "ro":  {
+                                       "scurt":  "Apartament cu două dormitoare într-o zonă centrală foarte liniștită, potrivit în special pentru familiile cu copii.",
+                                       "dotari":  [
+                                                      "Self check-in 24/24",
+                                                      "Wi-Fi 220 Mbps",
+                                                      "Bucătărie complet utilată",
+                                                      "2 dormitoare",
+                                                      "TV 80\" cu Netflix/HBO Max",
+                                                      "Parcare gratuită pe stradă"
+                                                  ]
+                                   },
+                            "en":  {
+                                       "scurt":  "Two-bedroom apartment in a very quiet central area, especially suited to families with children.",
+                                       "dotari":  [
+                                                      "24/7 self check-in",
+                                                      "220 Mbps Wi-Fi",
+                                                      "Fully equipped kitchen",
+                                                      "2 bedrooms",
+                                                      "80\" TV with Netflix/HBO Max",
+                                                      "Free street parking"
+                                                  ]
+                                   },
+                            "premiu":  {
+                                           "img":  "assets/premii/bratianu.png",
+                                           "scor":  "9,5",
+                                           "an":  2026
+                                       }
+                        }
+                    ],
+    "tarife":  {
+                   "_explicatie":  "perioade: pret pe noapte intre doua date (LL-ZZ, se repeta anual; prima regula potrivita castiga). weekend: pret pentru noptile de vineri si sambata (null = la fel). reduceri: procent pentru sejururi de minim N nopti (se aplica cea mai mare).",
+                   "perioade":  [
+
+                                ],
+                   "weekend":  null,
+                   "reduceri":  [
+
+                                ]
+               }
+}
