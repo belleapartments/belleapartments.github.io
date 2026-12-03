@@ -1,0 +1,40 @@
+name: Sincronizare calendare Booking/Airbnb
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # la fiecare 30 de minute
+  workflow_dispatch: {}      # si manual, din tab-ul Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Citeste calendarele iCal
+        shell: pwsh
+        env:
+          ICAL_URLS: ${{ secrets.ICAL_URLS }}
+        run: |
+          if (-not $env:ICAL_URLS) { Write-Host 'Secretul ICAL_URLS nu e setat inca - sar peste sincronizare.'; exit 0 }
+          ./scripts/sync-ical.ps1
+      - name: Salveaza daca s-a schimbat ceva
+        run: |
+          git config user.name "calendar-sync"
+          git config user.email "calendar-sync@users.noreply.github.com"
+          # ignoram doar schimbarea orei "actualizat" daca intervalele sunt aceleasi
+          if git diff --quiet -- date/disponibilitate.json; then echo "Nicio schimbare"; exit 0; fi
+          old=$(git show HEAD:date/disponibilitate.json 2>/dev/null | sed 's/"actualizat":"[^"]*",//')
+          new=$(sed 's/"actualizat":"[^"]*",//' date/disponibilitate.json)
+          if [ "$old" = "$new" ] && [ $(( $(date +%s) - $(git log -1 --format=%ct -- date/disponibilitate.json) )) -lt 21600 ]; then
+            echo "Aceleasi date ocupate"; git checkout -- date/disponibilitate.json; exit 0
+          fi
+          git add date/disponibilitate.json
+          git commit -m "Disponibilitate actualizata"
+          git push
