@@ -190,6 +190,6 @@
     ],
                    "weekend":  null,
                    "pret_de_la": 200,
-                   "reduceri": [ {"nopti": 2, "procent": 10}, {"nopti": 3, "procent": 13.34}, {"nopti": 6, "procent": 16}, {"nopti": 28, "procent": 33} ]
+                   "reduceri": [ {"nopti": 2, "procent": 10}, {"nopti": 3, "procent": 13.34}, {"nopti": 6, "procent": 16}, {"nopti": 10, "procent": 20}, {"nopti": 20, "procent": 25}, {"nopti": 28, "procent": 33} ]
                }
 }
