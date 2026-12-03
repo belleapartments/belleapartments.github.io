@@ -184,8 +184,6 @@
 
                                 ],
                    "weekend":  null,
-                   "reduceri":  [
-
-                                ]
+                   "reduceri": [ {"nopti": 6, "procent": 16}, {"nopti": 28, "procent": 33} ]
                }
 }
