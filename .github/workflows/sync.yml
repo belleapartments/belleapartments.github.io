@@ -21,6 +21,13 @@ jobs:
         shell: pwsh
         env:
           ICAL_URLS: ${{ secrets.ICAL_URLS }}
+          # optional: linkuri noi, cate unul pe secret (inlocuiesc linkul de acelasi tip din ICAL_URLS)
+          ICAL_CENTRAL_BOOKING: ${{ secrets.ICAL_CENTRAL_BOOKING }}
+          ICAL_CENTRAL_AIRBNB: ${{ secrets.ICAL_CENTRAL_AIRBNB }}
+          ICAL_REPUBLICII_BOOKING: ${{ secrets.ICAL_REPUBLICII_BOOKING }}
+          ICAL_REPUBLICII_AIRBNB: ${{ secrets.ICAL_REPUBLICII_AIRBNB }}
+          ICAL_BRATIANU_BOOKING: ${{ secrets.ICAL_BRATIANU_BOOKING }}
+          ICAL_BRATIANU_AIRBNB: ${{ secrets.ICAL_BRATIANU_AIRBNB }}
         run: |
           if (-not $env:ICAL_URLS) { Write-Host 'Secretul ICAL_URLS nu e setat inca - sar peste sincronizare.'; exit 0 }
           ./scripts/sync-ical.ps1
