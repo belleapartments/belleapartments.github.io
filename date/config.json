@@ -179,10 +179,15 @@
                         }
                     ],
     "tarife":  {
-                   "_explicatie":  "perioade: pret pe noapte intre doua date (LL-ZZ, se repeta anual; prima regula potrivita castiga). weekend: pret pentru noptile de vineri si sambata (null = la fel). reduceri: procent pentru sejururi de minim N nopti (se aplica cea mai mare).",
-                   "perioade":  [
-
-                                ],
+                   "_explicatie":  "perioade: pret pe noapte intre doua date (LL-ZZ se repeta anual; AAAA-LL-ZZ doar in acel an, ex. Pastele; data = noaptea; prima regula potrivita castiga). weekend: pret pentru noptile de vineri si sambata (null = la fel). reduceri: procent pentru sejururi de minim N nopti (se aplica cea mai mare).",
+                   "perioade": [
+      {"de": "02-13", "pana": "02-14", "pret": 300, "nume": "Ziua Indragostitilor"},
+      {"de": "2027-04-30", "pana": "2027-05-02", "pret": 300, "nume": "Pastele + 1 Mai 2027"},
+      {"de": "12-25", "pana": "12-25", "pret": 350, "nume": "Craciun"},
+      {"de": "12-24", "pana": "12-26", "pret": 300, "nume": "Craciun"},
+      {"de": "12-31", "pana": "12-31", "pret": 350, "nume": "Revelion"},
+      {"de": "12-30", "pana": "12-30", "pret": 300, "nume": "Revelion"}
+    ],
                    "weekend":  null,
                    "reduceri": [ {"nopti": 6, "procent": 16}, {"nopti": 28, "procent": 33} ]
                }
