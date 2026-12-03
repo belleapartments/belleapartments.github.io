@@ -11,7 +11,7 @@
       how_h: 'Cum rezervi',
       how1: 'Alegi apartamentul și datele libere din calendar.',
       how2: 'Trimiți cererea pe WhatsApp sau e-mail.',
-      how3: 'Îți confirmăm disponibilitatea și prețul, de obicei în câteva ore.',
+      how3: 'Îți confirmăm disponibilitatea și prețul, de obicei în câteva minute.',
       how4: 'Primești codul de acces pentru self check-in înainte de sosire.',
       hours: 'Check-in după', hours2: 'check-out până la', contact_h: 'Contact', foot: 'Cazare în regim hotelier',
       guests: 'oaspeți', bedrooms: 'dormitoare', bedroom: 'dormitor', beds: 'paturi', bath: 'baie',
@@ -37,7 +37,7 @@
       how_h: 'How to book',
       how1: 'Pick an apartment and free dates in the calendar.',
       how2: 'Send the request by WhatsApp or e-mail.',
-      how3: 'We confirm availability and price, usually within a few hours.',
+      how3: 'We confirm availability and price, usually within a few minutes.',
       how4: 'You receive the self check-in access code before arrival.',
       hours: 'Check-in from', hours2: 'check-out by', contact_h: 'Contact', foot: 'Serviced apartments',
       guests: 'guests', bedrooms: 'bedrooms', bedroom: 'bedroom', beds: 'beds', bath: 'bathroom',
@@ -121,7 +121,7 @@
     for (var d = a; d < b; d = addDays(d, 1)) { sum += nightPrice(ap, d); n++; }
     var pct = 0;
     (rules(ap).reduceri || []).forEach(function (x) { if (n >= x.nopti && x.procent > pct) pct = +x.procent; });
-    return { brut: sum, pct: pct, total: Math.round(sum * (1 - pct / 100)) };
+    return { brut: sum, pct: Math.round(pct), total: Math.round(sum * (1 - pct / 100)) };
   }
   function money(v) { return v.toLocaleString(lang === 'ro' ? 'ro-RO' : 'en-GB') + ' ' + CFG.moneda; }
 
@@ -193,8 +193,7 @@
       '</span><span>' + ap.paturi + ' ' + t('beds') + '</span><span>' + ap.bai + ' ' + t('bath') + '</span></div>' +
       '<p>' + esc(L.scurt) + '</p>' +
       '<ul class="dot-list">' + L.dotari.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<p class="price">' + (ap.pret_noapte ? t('from') + ' ' + ap.pret_noapte + ' ' + CFG.moneda + ' <small>' + t('perNight') + '</small>' : '<small>' + t('priceAsk') + '</small>') + '</p>' +
-      (ap.pret_noapte ? (rules(ap).reduceri || []).map(function (x) { return '<p class="muted small" style="margin:2px 0 0">' + t('longStay').replace('{p}', x.procent).replace('{n}', x.nopti) + '</p>'; }).join('') : '') +
+      '<p class="price">' + (ap.pret_noapte ? t('from') + ' ' + (rules(ap).pret_de_la || ap.pret_noapte) + ' ' + CFG.moneda + ' <small>' + t('perNight') + '</small>' : '<small>' + t('priceAsk') + '</small>') + '</p>' +
       ((ap.airbnb || ap.booking || ap.google) ? '<p class="ext muted">' + t('alsoOn') + ' ' +
         [ap.google ? '<a href="' + esc(ap.google.maps) + '" target="_blank" rel="noopener">Google Maps</a>' : '',
          ap.airbnb ? '<a href="' + esc(ap.airbnb) + '" target="_blank" rel="noopener">Airbnb</a>' : '',
