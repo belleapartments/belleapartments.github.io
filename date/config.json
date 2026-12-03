@@ -73,6 +73,7 @@
                             "bai":  1,
                             "pret_noapte":  250,
                             "foto":  [
+                                         "foto/republicii/9.jpg",
                                          "foto/republicii/1.jpg",
                                          "foto/republicii/2.jpg",
                                          "foto/republicii/3.jpg",
@@ -81,7 +82,7 @@
                                          "foto/republicii/6.jpg",
                                          "foto/republicii/7.jpg",
                                          "foto/republicii/8.jpg",
-                                         "foto/republicii/9.jpg",
+                                         
                                          "foto/republicii/10.jpg"
                                      ],
                             "airbnb":  "https://www.airbnb.com/rooms/822132420997216749",
