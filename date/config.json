@@ -55,6 +55,12 @@
                                            "img":  "assets/premii/central.png",
                                            "scor":  "9,5",
                                            "an":  2026
+                                       },
+                            "google":  {
+                                           "place_id":  "ChIJZzieYfm9skARtkxtmU85flI",
+                                           "maps":  "https://www.google.com/maps/place/?q=place_id:ChIJZzieYfm9skARtkxtmU85flI",
+                                           "lat":  44.859592,
+                                           "lng":  24.8670459
                                        }
                         },
                         {
@@ -106,6 +112,12 @@
                                            "img":  "assets/premii/republicii.png",
                                            "scor":  "9,1",
                                            "an":  2026
+                                       },
+                            "google":  {
+                                           "place_id":  "ChIJCVjP2i-9skARdC8trfFNwYI",
+                                           "maps":  "https://www.google.com/maps/place/?q=place_id:ChIJCVjP2i-9skARdC8trfFNwYI",
+                                           "lat":  44.8581173,
+                                           "lng":  24.8702793
                                        }
                         },
                         {
@@ -157,6 +169,12 @@
                                            "img":  "assets/premii/bratianu.png",
                                            "scor":  "9,5",
                                            "an":  2026
+                                       },
+                            "google":  {
+                                           "place_id":  "ChIJa-kw3rW9skARojV90jWezN8",
+                                           "maps":  "https://www.google.com/maps/place/?q=place_id:ChIJa-kw3rW9skARojV90jWezN8",
+                                           "lat":  44.8594091,
+                                           "lng":  24.8729921
                                        }
                         }
                     ],
