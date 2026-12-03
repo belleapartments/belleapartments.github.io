@@ -179,7 +179,7 @@
                         }
                     ],
     "tarife":  {
-                   "_explicatie":  "perioade: pret pe noapte intre doua date (LL-ZZ se repeta anual; AAAA-LL-ZZ doar in acel an, ex. Pastele; data = noaptea; prima regula potrivita castiga). weekend: pret pentru noptile de vineri si sambata (null = la fel). reduceri: procent pentru sejururi de minim N nopti (se aplica cea mai mare).",
+                   "_explicatie":  "perioade: pret pe noapte intre doua date (LL-ZZ se repeta anual; AAAA-LL-ZZ doar in acel an, ex. Pastele; data = noaptea; prima regula potrivita castiga). weekend: pret pentru noptile de vineri si sambata (null = la fel). reduceri: procent pentru sejururi de minim N nopti (se aplica cea mai mare; 2 nopti 10% = 450 lei, 3 nopti 13.34% = 650 lei la 250/noapte). pret_de_la: pretul afisat ca \"de la\" pe site.",
                    "perioade": [
       {"de": "02-13", "pana": "02-14", "pret": 300, "nume": "Ziua Indragostitilor"},
       {"de": "2027-04-30", "pana": "2027-05-02", "pret": 300, "nume": "Pastele + 1 Mai 2027"},
@@ -189,6 +189,7 @@
       {"de": "12-30", "pana": "12-30", "pret": 300, "nume": "Revelion"}
     ],
                    "weekend":  null,
-                   "reduceri": [ {"nopti": 6, "procent": 16}, {"nopti": 28, "procent": 33} ]
+                   "pret_de_la": 200,
+                   "reduceri": [ {"nopti": 2, "procent": 10}, {"nopti": 3, "procent": 13.34}, {"nopti": 6, "procent": 16}, {"nopti": 28, "procent": 33} ]
                }
 }
