@@ -7,7 +7,7 @@
 <meta name="description" content="Cazare în centrul Piteștiului: 3 apartamente în regim hotelier pe Bd. Republicii și Bd. I. C. Brătianu, self check-in 24/24, Wi-Fi, bucătărie. Premiate Booking.com 2026. Rezervare directă de la 250 lei/noapte.">
 <link rel="canonical" href="https://belleapartments.github.io/">
 <link rel="alternate" hreflang="ro" href="https://belleapartments.github.io/">
-<link rel="alternate" hreflang="en" href="https://belleapartments.github.io/?lang=en">
+<link rel="alternate" hreflang="en" href="https://belleapartments.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://belleapartments.github.io/">
 <meta name="theme-color" content="#9c6b3f">
 <meta property="og:type" content="website">
@@ -21,8 +21,10 @@
 <meta property="og:locale" content="ro_RO">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preload" as="image" href="/foto/central/1-800.jpg" imagesrcset="/foto/central/1-800.jpg 800w, /foto/central/1.jpg 1600w" imagesizes="(max-width: 860px) 100vw, 560px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,10 +51,10 @@
       "currenciesAccepted": "RON",
       "checkinTime": "14:00",
       "checkoutTime": "10:00",
-      "address": { "@type": "PostalAddress", "streetAddress": "Bulevardul Republicii 38", "addressLocality": "Pitești", "addressRegion": "Argeș", "addressCountry": "RO" },
+      "address": { "@type": "PostalAddress", "streetAddress": "Bulevardul Republicii 38", "addressLocality": "Pitești", "addressRegion": "Argeș", "postalCode": "110011", "addressCountry": "RO" },
       "geo": { "@type": "GeoCoordinates", "latitude": 44.859592, "longitude": 24.8670459 },
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJZzieYfm9skARtkxtmU85flI",
-      "sameAs": ["https://www.airbnb.com/rooms/944799554963935694"],
+      "sameAs": ["https://www.airbnb.com/rooms/944799554963935694", "https://www.booking.com/hotel/ro/belle-apartments-central-pitesti.html"],
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Self check-in 24/24", "value": true },
         { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
@@ -75,10 +77,10 @@
       "currenciesAccepted": "RON",
       "checkinTime": "14:00",
       "checkoutTime": "10:00",
-      "address": { "@type": "PostalAddress", "streetAddress": "Bulevardul Republicii 35", "addressLocality": "Pitești", "addressRegion": "Argeș", "postalCode": "110062", "addressCountry": "RO" },
+      "address": { "@type": "PostalAddress", "streetAddress": "Bulevardul Republicii 35", "addressLocality": "Pitești", "addressRegion": "Argeș", "postalCode": "110011", "addressCountry": "RO" },
       "geo": { "@type": "GeoCoordinates", "latitude": 44.8581173, "longitude": 24.8702793 },
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJCVjP2i-9skARdC8trfFNwYI",
-      "sameAs": ["https://www.airbnb.com/rooms/822132420997216749"],
+      "sameAs": ["https://www.airbnb.com/rooms/822132420997216749", "https://www.booking.com/hotel/ro/belle-apartments-republicii.html"],
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Self check-in 24/24", "value": true },
         { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
@@ -104,7 +106,7 @@
       "address": { "@type": "PostalAddress", "streetAddress": "Bulevardul I. C. Brătianu 40", "addressLocality": "Pitești", "addressRegion": "Argeș", "postalCode": "110004", "addressCountry": "RO" },
       "geo": { "@type": "GeoCoordinates", "latitude": 44.8594091, "longitude": 24.8729921 },
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJa-kw3rW9skARojV90jWezN8",
-      "sameAs": ["https://www.airbnb.com/rooms/823638158998672915"],
+      "sameAs": ["https://www.airbnb.com/rooms/823638158998672915", "https://www.booking.com/hotel/ro/belle-apartments-bratianu.html"],
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Self check-in 24/24", "value": true },
         { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
@@ -121,11 +123,12 @@
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="#">Belle Apartments <span>Pitești</span></a>
+    <a class="logo" href="/">Belle Apartments <span>Pitești</span></a>
     <nav>
       <a href="#apartamente" data-t="nav_ap">Apartamente</a>
+      <a href="#intrebari" data-t="nav_faq">Întrebări</a>
       <a href="#contact" data-t="nav_contact">Contact</a>
-      <button id="lang" class="lang" type="button" aria-label="Language">EN</button>
+      <a id="lang" class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     </nav>
   </div>
 </header>
@@ -144,10 +147,11 @@
 </section>
 
 <main class="wrap" id="apartamente">
+  <h2 class="list-h" data-t="list_h">Apartamentele noastre din Pitești</h2>
   <!-- Continut static (pentru Google si pentru vizitatorii fara JavaScript); scriptul il inlocuieste cu varianta interactiva. -->
   <div id="lista" class="lista">
     <article class="ap" id="ap-central">
-      <div class="foto"><img src="foto/central/1.jpg" alt="Belle Apartments Central – living, Pitești centru" width="1600" height="1067"></div>
+      <div class="foto"><img src="/foto/central/1-800.jpg" srcset="/foto/central/1-800.jpg 800w, /foto/central/1.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Belle Apartments Central – living, Pitești centru" width="1600" height="1067" fetchpriority="high"></div>
       <div class="det">
         <h3>Belle Apartments – Central</h3>
         <p class="adr muted">Bd. Republicii 38, Pitești</p>
@@ -156,7 +160,7 @@
       </div>
     </article>
     <article class="ap" id="ap-republicii">
-      <div class="foto"><img src="foto/republicii/1.jpg" alt="Belle Apartments Republicii – living, Pitești centru" width="1600" height="1067" loading="lazy"></div>
+      <div class="foto"><img src="/foto/republicii/1-800.jpg" srcset="/foto/republicii/1-800.jpg 800w, /foto/republicii/1.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Belle Apartments Republicii – living, Pitești centru" width="1600" height="1067" loading="lazy"></div>
       <div class="det">
         <h3>Belle Apartments – Republicii</h3>
         <p class="adr muted">Bd. Republicii 35, Pitești</p>
@@ -165,7 +169,7 @@
       </div>
     </article>
     <article class="ap" id="ap-bratianu">
-      <div class="foto"><img src="foto/bratianu/1.jpg" alt="Belle Apartments Brătianu – dormitor, Pitești centru" width="1600" height="1067" loading="lazy"></div>
+      <div class="foto"><img src="/foto/bratianu/1-800.jpg" srcset="/foto/bratianu/1-800.jpg 800w, /foto/bratianu/1.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Belle Apartments Brătianu – dormitor, Pitești centru" width="1600" height="1067" loading="lazy"></div>
       <div class="det">
         <h3>Belle Apartments – Brătianu</h3>
         <p class="adr muted">Bd. I. C. Brătianu 40, Pitești</p>
@@ -176,6 +180,22 @@
   </div>
   <p class="muted small" id="actualizat"></p>
 </main>
+
+<section class="wrap faq" id="intrebari">
+  <h2 data-t="faq_h">Întrebări frecvente</h2>
+  <details open><summary>Unde se află apartamentele?</summary>
+    <p>Toate trei sunt în centrul Piteștiului: Bd. Republicii 38 (Central), Bd. Republicii 35 (Republicii) și Bd. I. C. Brătianu 40 (Brătianu), la câteva minute de mers pe jos de Primărie, Teatrul Alexandru Davila, Trivale Mall și Filarmonică.</p></details>
+  <details><summary>Cum se face check-in-ul?</summary>
+    <p>Self check-in 24/24: înainte de sosire primești codul de acces, așa că poți ajunge la orice oră. Check-in după 14:00, check-out până la 10:00.</p></details>
+  <details><summary>Câte persoane pot fi cazate?</summary>
+    <p>Până la 4 oaspeți în fiecare apartament. Brătianu are două dormitoare (potrivit pentru familii cu copii); Central și Republicii au dormitor cu pat dublu și living cu canapea extensibilă.</p></details>
+  <details><summary>Cât costă o noapte de cazare?</summary>
+    <p>De la 250 lei pe noapte. Rezervând direct pe acest site nu plătești comisioane de platformă; îți confirmăm prețul final împreună cu disponibilitatea.</p></details>
+  <details><summary>Ce dotări au apartamentele?</summary>
+    <p>Wi-Fi rapid (220–300 Mbps), bucătărie complet utilată, Smart TV cu Netflix și HBO Max, mașină de spălat. Central și Brătianu au parcare gratuită pe stradă.</p></details>
+  <details><summary>Cum rezerv?</summary>
+    <p>Alege apartamentul și datele libere din calendar, apoi trimite cererea pe WhatsApp sau e-mail. Ne poți suna și direct la <a href="tel:+40770574835">0770 574 835</a>. Apartamentele sunt listate și pe Booking.com și Airbnb, cu evaluări excelente de la oaspeți.</p></details>
+</section>
 
 <section class="info" id="contact">
   <div class="wrap grid2">
@@ -201,6 +221,6 @@
   <p>© <span id="an"></span> Belle Apartments Pitești · <span data-t="foot">Cazare în regim hotelier</span></p>
 </footer>
 
-<script src="assets/app.js"></script>
+<script src="/assets/app.js"></script>
 </body>
 </html>
