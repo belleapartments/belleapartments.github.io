@@ -14,6 +14,17 @@ $ErrorActionPreference = 'Stop'
 if (-not $IcalJson) { throw 'Lipseste ICAL_URLS (JSON cu linkurile iCal pe apartament).' }
 $surse = $IcalJson | ConvertFrom-Json
 
+# Linkuri individuale (secrete separate, ex. ICAL_REPUBLICII_BOOKING) inlocuiesc linkul de acelasi tip din ICAL_URLS.
+# Asa un link nou se lipeste direct in GitHub, fara sa refaci tot JSON-ul.
+foreach ($p in @($surse.PSObject.Properties)) {
+    foreach ($tip in 'booking', 'airbnb') {
+        $nou = [Environment]::GetEnvironmentVariable(('ICAL_' + $p.Name + '_' + $tip).ToUpper())
+        if ($nou -and $nou.Trim()) {
+            $p.Value = @(@($p.Value) | Where-Object { $_ -notmatch "$tip\.com" }) + $nou.Trim()
+        }
+    }
+}
+
 function Get-IcalText([string]$src) {
     if ($src -notmatch '^https?://') { return [IO.File]::ReadAllText((Resolve-Path $src)) }
     for ($i = 1; $i -le 3; $i++) {
