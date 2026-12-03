@@ -102,12 +102,14 @@
 
   // ---- tarife: pret pe noapte (perioada > weekend > pret de baza) si reducere dupa numarul de nopti
   function rules(ap) { return ap.tarife || (CFG && CFG.tarife) || {}; }
-  function inPeriod(md, p) { // md, p.de, p.pana = 'LL-ZZ'; perioada poate trece peste Anul Nou
+  function inPeriod(d, p) { // p.de, p.pana = 'LL-ZZ' (se repeta anual, poate trece peste Anul Nou) sau 'AAAA-LL-ZZ' (o singura data, ex. Pastele)
+    if (p.de.length > 5) return d >= p.de && d <= p.pana;
+    var md = d.slice(5);
     return p.de <= p.pana ? (md >= p.de && md <= p.pana) : (md >= p.de || md <= p.pana);
   }
   function nightPrice(ap, d) {
-    var r = rules(ap), md = d.slice(5);
-    var per = (r.perioade || []).filter(function (p) { return inPeriod(md, p); })[0];
+    var r = rules(ap);
+    var per = (r.perioade || []).filter(function (p) { return inPeriod(d, p); })[0];
     if (per) return +per.pret;
     var wd = parse(d).getDay();
     if (r.weekend && (wd === 5 || wd === 6)) return +r.weekend;
