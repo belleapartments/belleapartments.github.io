@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belle Apartments Pitești – cazare în regim hotelier</title>
+<meta name="description" content="Apartamente în regim hotelier în centrul Piteștiului. Rezervare directă, self check-in 24/24.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#">Belle Apartments <span>Pitești</span></a>
+    <nav>
+      <a href="#apartamente" data-t="nav_ap">Apartamente</a>
+      <a href="#contact" data-t="nav_contact">Contact</a>
+      <button id="lang" class="lang" type="button" aria-label="Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-t="hero_h">Cazare în centrul Piteștiului</h1>
+    <p data-t="hero_p">Trei apartamente complet utilate, la câțiva pași de Primărie, Teatrul Davila și Trivale Mall. Rezervi direct cu noi, fără comisioane.</p>
+    <ul class="pluses">
+      <li data-t="plus1">Self check-in 24/24</li>
+      <li data-t="plus2">Rezervare directă, fără comision</li>
+      <li data-t="plus3">Disponibilitate actualizată automat</li>
+      <li class="aw" data-t="plus4">Premiate Booking.com Traveller Review Awards 2026</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap" id="apartamente">
+  <div id="lista" class="lista"><p class="muted" data-t="loading">Se încarcă…</p></div>
+  <p class="muted small" id="actualizat"></p>
+</main>
+
+<section class="info" id="contact">
+  <div class="wrap grid2">
+    <div>
+      <h2 data-t="how_h">Cum rezervi</h2>
+      <ol>
+        <li data-t="how1">Alegi apartamentul și datele libere din calendar.</li>
+        <li data-t="how2">Trimiți cererea pe WhatsApp sau e-mail.</li>
+        <li data-t="how3">Îți confirmăm disponibilitatea și prețul, de obicei în câteva ore.</li>
+        <li data-t="how4">Primești codul de acces pentru self check-in înainte de sosire.</li>
+      </ol>
+      <p class="muted small"><span data-t="hours">Check-in după</span> <b id="ci"></b> · <span data-t="hours2">check-out până la</span> <b id="co"></b></p>
+    </div>
+    <div>
+      <h2 data-t="contact_h">Contact</h2>
+      <p id="contactLinks"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap small muted">
+  <p>© <span id="an"></span> Belle Apartments Pitești · <span data-t="foot">Cazare în regim hotelier</span></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
