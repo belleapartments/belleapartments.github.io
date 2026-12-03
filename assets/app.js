@@ -57,7 +57,16 @@
     }
   };
 
-  var lang = localStorage.getItem('lang') || ((navigator.language || 'ro').slice(0, 2) === 'ro' ? 'ro' : 'en');
+  // limba: din adresa (?lang=en / ?lang=ro), apoi alegerea salvata, apoi limba browserului
+  var urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  var lang = (urlLang === 'en' || urlLang === 'ro') ? urlLang
+    : (localStorage.getItem('lang') || ((navigator.language || 'ro').slice(0, 2) === 'ro' ? 'ro' : 'en'));
+  var META = {
+    ro: { title: 'Belle Apartments Pitești – cazare în regim hotelier în centru',
+          desc: 'Cazare în centrul Piteștiului: 3 apartamente în regim hotelier pe Bd. Republicii și Bd. I. C. Brătianu, self check-in 24/24, Wi-Fi, bucătărie. Premiate Booking.com 2026. Rezervare directă de la 250 lei/noapte.' },
+    en: { title: 'Belle Apartments Pitești – serviced apartments in the city centre',
+          desc: 'Stay in central Pitești, Romania: 3 serviced apartments with 24/7 self check-in, fast Wi-Fi and full kitchen. Booking.com Traveller Review Awards 2026. Book direct from 250 lei/night.' }
+  };
   var CFG = null, AV = { apartamente: {} }, AV_OK = false;
   var state = {}; // per apartament: { start, end, month, foto }
 
@@ -118,6 +127,8 @@
   // ---- traduceri statice
   function applyLang() {
     document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', META[lang].desc);
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.getAttribute('data-t')); });
     $('#lang').textContent = lang === 'ro' ? 'EN' : 'RO';
     if (CFG) render();
@@ -178,8 +189,9 @@
       '<ul class="dot-list">' + L.dotari.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="price">' + (ap.pret_noapte ? t('from') + ' ' + ap.pret_noapte + ' ' + CFG.moneda + ' <small>' + t('perNight') + '</small>' : '<small>' + t('priceAsk') + '</small>') + '</p>' +
       (ap.pret_noapte ? (rules(ap).reduceri || []).map(function (x) { return '<p class="muted small" style="margin:2px 0 0">' + t('longStay').replace('{p}', x.procent).replace('{n}', x.nopti) + '</p>'; }).join('') : '') +
-      ((ap.airbnb || ap.booking) ? '<p class="ext muted">' + t('alsoOn') + ' ' +
-        [ap.airbnb ? '<a href="' + esc(ap.airbnb) + '" target="_blank" rel="noopener">Airbnb</a>' : '',
+      ((ap.airbnb || ap.booking || ap.google) ? '<p class="ext muted">' + t('alsoOn') + ' ' +
+        [ap.google ? '<a href="' + esc(ap.google.maps) + '" target="_blank" rel="noopener">Google Maps</a>' : '',
+         ap.airbnb ? '<a href="' + esc(ap.airbnb) + '" target="_blank" rel="noopener">Airbnb</a>' : '',
          ap.booking ? '<a href="' + esc(ap.booking) + '" target="_blank" rel="noopener">Booking.com</a>' : ''].filter(Boolean).join(' · ') + '</p>' : '');
     c.appendChild(d);
 
@@ -314,7 +326,11 @@
 
   // ---- pornire
   $('#an').textContent = new Date().getFullYear();
-  $('#lang').onclick = function () { lang = lang === 'ro' ? 'en' : 'ro'; localStorage.setItem('lang', lang); applyLang(); };
+  $('#lang').onclick = function () {
+    lang = lang === 'ro' ? 'en' : 'ro'; localStorage.setItem('lang', lang);
+    try { history.replaceState(null, '', (lang === 'en' ? '?lang=en' : location.pathname) + location.hash); } catch (e) { }
+    applyLang();
+  };
   applyLang();
 
   fetch('date/config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cfg) {
