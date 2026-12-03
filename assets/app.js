@@ -4,7 +4,7 @@
 
   var T = {
     ro: {
-      nav_ap: 'Apartamente', nav_contact: 'Contact', loading: 'Se încarcă…',
+      nav_ap: 'Apartamente', nav_contact: 'Contact', loading: 'Se încarcă…', list_h: 'Apartamentele noastre din Pitești', faq_h: 'Întrebări frecvente', nav_faq: 'Întrebări',
       hero_h: 'Cazare în centrul Piteștiului',
       hero_p: 'Trei apartamente complet utilate, la câțiva pași de Primărie, Teatrul Davila și Trivale Mall. Rezervi direct cu noi, fără comisioane.',
       plus1: 'Self check-in 24/24', plus2: 'Rezervare directă, fără comision', plus3: 'Disponibilitate actualizată automat',
@@ -30,7 +30,7 @@
       scoreTxt: 'Excepțional', total: 'Total', discount: 'reducere', longStay: 'Reducere {p}% de la {n} nopți',plus4: 'Premiate Booking.com Traveller Review Awards 2026'
     },
     en: {
-      nav_ap: 'Apartments', nav_contact: 'Contact', loading: 'Loading…',
+      nav_ap: 'Apartments', nav_contact: 'Contact', loading: 'Loading…', list_h: 'Our apartments in Pitești', faq_h: 'Frequently asked questions', nav_faq: 'FAQ',
       hero_h: 'Stay in central Pitești',
       hero_p: 'Three fully equipped apartments, a short walk from the City Hall, Davila Theatre and Trivale Mall. Book directly with us, no booking fees.',
       plus1: '24/7 self check-in', plus2: 'Direct booking, no fees', plus3: 'Availability updated automatically',
@@ -57,16 +57,15 @@
     }
   };
 
-  // limba: din adresa (?lang=en / ?lang=ro), apoi alegerea salvata, apoi limba browserului
+  // limba este data de pagina: / = romana, /en/ = engleza (fiecare are titlu, descriere si continut propriu pentru Google).
+  // Adresele vechi ?lang=en duc la /en/.
+  var B = '/'; // radacina site-ului
+  var PAGES = { ro: B, en: B + 'en/' };
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'ro';
   var urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-  var lang = (urlLang === 'en' || urlLang === 'ro') ? urlLang
-    : (localStorage.getItem('lang') || ((navigator.language || 'ro').slice(0, 2) === 'ro' ? 'ro' : 'en'));
-  var META = {
-    ro: { title: 'Belle Apartments Pitești – cazare în regim hotelier în centru',
-          desc: 'Cazare în centrul Piteștiului: 3 apartamente în regim hotelier pe Bd. Republicii și Bd. I. C. Brătianu, self check-in 24/24, Wi-Fi, bucătărie. Premiate Booking.com 2026. Rezervare directă de la 250 lei/noapte.' },
-    en: { title: 'Belle Apartments Pitești – serviced apartments in the city centre',
-          desc: 'Stay in central Pitești, Romania: 3 serviced apartments with 24/7 self check-in, fast Wi-Fi and full kitchen. Booking.com Traveller Review Awards 2026. Book direct from 250 lei/night.' }
-  };
+  if ((urlLang === 'en' || urlLang === 'ro') && urlLang !== lang) { location.replace(PAGES[urlLang] + location.hash); return; }
+  function src(p) { return /^(https?:)?\//.test(p) ? p : B + p; }
+  function small(p) { return src(p).replace(/\.jpg$/, '-800.jpg'); }
   var CFG = null, AV = { apartamente: {} }, AV_OK = false;
   var state = {}; // per apartament: { start, end, month, foto }
 
@@ -126,9 +125,6 @@
 
   // ---- traduceri statice
   function applyLang() {
-    document.documentElement.lang = lang;
-    document.title = META[lang].title;
-    var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', META[lang].desc);
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.getAttribute('data-t')); });
     $('#lang').textContent = lang === 'ro' ? 'EN' : 'RO';
     if (CFG) render();
@@ -138,7 +134,7 @@
   function render() {
     var box = $('#lista');
     box.innerHTML = '';
-    CFG.apartamente.forEach(function (ap) { box.appendChild(card(ap)); });
+    CFG.apartamente.forEach(function (ap, i) { box.appendChild(card(ap, i === 0)); });
     $('#ci').textContent = CFG.checkin; $('#co').textContent = CFG.checkout;
     var cl = [];
     if (CFG.telefon) cl.push(t('callUs') + ': <a href="tel:' + esc(CFG.telefon) + '">' + esc(CFG.telefon) + '</a>' +
@@ -150,7 +146,7 @@
       : (AV_OK ? '' : t('noData'));
   }
 
-  function card(ap) {
+  function card(ap, first) {
     var s = state[ap.id] || (state[ap.id] = { start: null, end: null, month: today().slice(0, 7) + '-01', foto: 0, guests: 2 });
     var L = ap[lang] || ap.ro;
     var c = el('article', { class: 'ap', id: 'ap-' + ap.id });
@@ -160,20 +156,26 @@
     var ph = el('div', { class: 'ph' }, esc(t('photoSoon')));
     f.appendChild(ph);
     if (ap.foto && ap.foto.length) {
-      var img = el('img', { alt: ap.nume, loading: 'lazy', src: ap.foto[s.foto % ap.foto.length] });
+      var fp = ap.foto[s.foto % ap.foto.length];
+      var img = el('img', {
+        alt: ap.nume + ' – ' + (lang === 'ro' ? 'foto ' : 'photo ') + (s.foto + 1) + '/' + ap.foto.length + ', Pitești',
+        src: small(fp), srcset: small(fp) + ' 800w, ' + src(fp) + ' 1600w',
+        sizes: '(max-width: 860px) 100vw, 560px', width: 1600, height: 1067
+      });
+      if (first && !s.foto) img.setAttribute('fetchpriority', 'high'); else img.setAttribute('loading', 'lazy');
       img.onerror = function () { f.querySelectorAll('img:not(.award),.nav,.dots').forEach(function (x) { x.remove(); }); };
       f.appendChild(img);
       if (ap.foto.length > 1) {
         var dots = el('div', { class: 'dots' });
         ap.foto.forEach(function (_, i) { dots.appendChild(el('i', i === s.foto ? { class: 'on' } : null)); });
-        var go = function (n) { s.foto = (s.foto + n + ap.foto.length) % ap.foto.length; c.replaceWith(card(ap)); };
+        var go = function (n) { s.foto = (s.foto + n + ap.foto.length) % ap.foto.length; c.replaceWith(card(ap, first)); };
         var p = el('button', { class: 'nav prev', type: 'button', 'aria-label': 'prev' }, '‹'); p.onclick = function () { go(-1); };
         var n = el('button', { class: 'nav next', type: 'button', 'aria-label': 'next' }, '›'); n.onclick = function () { go(1); };
         f.appendChild(p); f.appendChild(n); f.appendChild(dots);
       }
     }
     if (ap.premiu && ap.premiu.img) {
-      f.appendChild(el('img', { class: 'award', src: ap.premiu.img, alt: 'Booking.com Traveller Review Awards ' + ap.premiu.an + ' – ' + ap.premiu.scor + '/10' }));
+      f.appendChild(el('img', { class: 'award', src: src(ap.premiu.img), loading: 'lazy', alt: 'Booking.com Traveller Review Awards ' + ap.premiu.an + ' – ' + ap.premiu.scor + '/10' }));
     }
     c.appendChild(f);
 
@@ -326,16 +328,12 @@
 
   // ---- pornire
   $('#an').textContent = new Date().getFullYear();
-  $('#lang').onclick = function () {
-    lang = lang === 'ro' ? 'en' : 'ro'; localStorage.setItem('lang', lang);
-    try { history.replaceState(null, '', (lang === 'en' ? '?lang=en' : location.pathname) + location.hash); } catch (e) { }
-    applyLang();
-  };
+  $('#lang').onclick = function (e) { e.preventDefault(); location.href = PAGES[lang === 'ro' ? 'en' : 'ro'] + location.hash; };
   applyLang();
 
-  fetch('date/config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cfg) {
+  fetch(B + 'date/config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cfg) {
     CFG = cfg;
-    return fetch('date/disponibilitate.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    return fetch(B + 'date/disponibilitate.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (av) { AV = av; AV.apartamente = AV.apartamente || {}; AV_OK = true; })
       .catch(function () { AV_OK = false; });
   }).then(render).catch(function (e) {

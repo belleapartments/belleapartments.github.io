@@ -15,9 +15,16 @@ a { color: var(--accent-d); }
 .logo span { color: var(--accent); font-weight: 500; }
 nav { display: flex; gap: 18px; align-items: center; }
 nav a { text-decoration: none; color: var(--ink); }
-@media (max-width: 520px) { .logo span { display: none; } nav { gap: 12px; } nav a[href="#apartamente"] { display: none; } .logo { font-size: 17px; white-space: nowrap; } }
+@media (max-width: 520px) { .logo span { display: none; } nav { gap: 12px; } nav a[href="#apartamente"], nav a[href="#intrebari"] { display: none; } .logo { font-size: 17px; white-space: nowrap; } }
 html { scroll-padding-top: 70px; }
-.lang { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 600; }
+.lang { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; }
+.list-h { margin: 28px 0 0; font-size: 26px; }
+.lista { padding-top: 16px !important; }
+.faq { padding: 8px 0 4px; }
+.faq h2 { margin: 28px 0 12px; font-size: 26px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 8px 0 0; }
 
 .hero { padding: 56px 0 36px; background: linear-gradient(180deg, #f3ece4, var(--bg)); }
 .hero h1 { font-size: clamp(28px, 4.5vw, 44px); margin: 0 0 10px; line-height: 1.15; }
