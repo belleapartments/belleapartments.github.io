@@ -135,6 +135,8 @@
     var box = $('#lista');
     box.innerHTML = '';
     CFG.apartamente.forEach(function (ap, i) { box.appendChild(card(ap, i === 0)); });
+    // cardurile se redeseneaza dupa incarcare: revenim la apartamentul din link (ex. /#ap-central)
+    var h = location.hash && document.getElementById(location.hash.slice(1)); if (h && /^#ap-/.test(location.hash)) h.scrollIntoView();
     $('#ci').textContent = CFG.checkin; $('#co').textContent = CFG.checkout;
     var cl = [];
     if (CFG.telefon) cl.push(t('callUs') + ': <a href="tel:' + esc(CFG.telefon) + '">' + esc(CFG.telefon) + '</a>' +

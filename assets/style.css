@@ -15,7 +15,13 @@ a { color: var(--accent-d); }
 .logo span { color: var(--accent); font-weight: 500; }
 nav { display: flex; gap: 18px; align-items: center; }
 nav a { text-decoration: none; color: var(--ink); }
-@media (max-width: 520px) { .logo span { display: none; } nav { gap: 12px; } nav a[href="#apartamente"], nav a[href="#intrebari"] { display: none; } .logo { font-size: 17px; white-space: nowrap; } }
+@media (max-width: 800px) {
+  .top-in { position: relative; flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 6px; row-gap: 2px; }
+  nav { width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; font-size: 15px; padding-bottom: 2px; scrollbar-width: none; }
+  nav .lang { position: absolute; right: 20px; top: 9px; }
+  html { scroll-padding-top: 100px; }
+}
+@media (max-width: 520px) { .logo span { display: none; } nav { gap: 13px; } .logo { font-size: 17px; white-space: nowrap; } }
 html { scroll-padding-top: 70px; }
 .lang { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; }
 .list-h { margin: 28px 0 0; font-size: 26px; }
