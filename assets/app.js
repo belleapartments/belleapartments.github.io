@@ -6,7 +6,7 @@
     ro: {
       nav_ap: 'Apartamente', nav_contact: 'Contact', loading: 'Se încarcă…', list_h: 'Apartamentele noastre din Pitești', faq_h: 'Întrebări frecvente', nav_faq: 'Întrebări',
       hero_h: 'Cazare în centrul Piteștiului',
-      hero_p: 'Trei apartamente complet utilate, la câțiva pași de Primărie, Teatrul Davila și Trivale Mall. Rezervi direct cu noi, fără comisioane.',
+      hero_p: 'Trei apartamente complet utilate în regim hotelier, la câțiva pași de Primărie, Teatrul Davila și Trivale Mall – bază bună și pentru excursii pe Transfăgărășan și la Barajul Vidraru. Rezervi direct cu noi, fără comisioane.',
       plus1: 'Self check-in 24/24', plus2: 'Rezervare directă, fără comision', plus3: 'Disponibilitate actualizată automat',
       how_h: 'Cum rezervi',
       how1: 'Alegi apartamentul și datele libere din calendar.',
@@ -32,7 +32,7 @@
     en: {
       nav_ap: 'Apartments', nav_contact: 'Contact', loading: 'Loading…', list_h: 'Our apartments in Pitești', faq_h: 'Frequently asked questions', nav_faq: 'FAQ',
       hero_h: 'Stay in central Pitești',
-      hero_p: 'Three fully equipped apartments, a short walk from the City Hall, Davila Theatre and Trivale Mall. Book directly with us, no booking fees.',
+      hero_p: 'Three fully equipped serviced apartments, a short walk from the City Hall, Davila Theatre and Trivale Mall – and a great base for trips to the Transfăgărășan road and Vidraru Dam. Book directly with us, no booking fees.',
       plus1: '24/7 self check-in', plus2: 'Direct booking, no fees', plus3: 'Availability updated automatically',
       how_h: 'How to book',
       how1: 'Pick an apartment and free dates in the calendar.',
